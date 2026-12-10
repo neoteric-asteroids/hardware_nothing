@@ -13,6 +13,14 @@
 
 namespace aidl::android::hardware::biometrics::fingerprint {
 
+#ifdef IMPL_V2
+namespace {
+// Goodix authenticate() return values; the callback uses fingerprint_error_t instead.
+constexpr int kGoodixErrorLockoutTimed = 1171;
+constexpr int kGoodixErrorLockoutPermanent = 1172;
+}  // namespace
+#endif
+
 void onClientDeath(void* cookie) {
     ALOGI("FingerprintService has died");
     Session* session = static_cast<Session*>(cookie);
@@ -86,7 +94,10 @@ ndk::ScopedAStatus Session::enroll(const HardwareAuthToken& hat,
 
 ndk::ScopedAStatus Session::authenticate(int64_t operationId,
                                          std::shared_ptr<ICancellationSignal>* out) {
+#ifndef IMPL_V2
+    // V2 tracks failed attempts and lockout expiry in the Goodix backend.
     checkSensorLockout();
+#endif
     if (mUdfpsHandler) {
         mUdfpsHandler->onAuthenticate();
     }
@@ -94,6 +105,10 @@ ndk::ScopedAStatus Session::authenticate(int64_t operationId,
     int error = mDevice->authenticate(mDevice, operationId, mUserId);
 #else
     int error = mDevice->authenticate(mDevice, operationId);
+    // Goodix reports these through notify(), including the remaining time for timed lockout.
+    if (error == kGoodixErrorLockoutTimed || error == kGoodixErrorLockoutPermanent) {
+        error = 0;
+    }
 #endif
     if (error) {
         ALOGE("authenticate failed: %d", error);
@@ -167,17 +182,24 @@ ndk::ScopedAStatus Session::invalidateAuthenticatorId() {
 
 ndk::ScopedAStatus Session::resetLockout(const HardwareAuthToken& hat) {
 #ifdef IMPL_V2
-    hw_auth_token_t authToken;
+    hw_auth_token_t authToken{};
+    if (hat.mac.size() != sizeof(authToken.hmac)) {
+        mCb->onError(Error::UNABLE_TO_PROCESS, 0);
+        return ndk::ScopedAStatus::ok();
+    }
     translate(hat, authToken);
 
     int resetResult = mDevice->reset_lockout(mDevice, &authToken);
     if (resetResult != 0) {
         ALOGE("Failed to reset lockout: %d", resetResult);
+        mCb->onError(Error::UNABLE_TO_PROCESS, 0);
+    } else {
+        mCb->onLockoutCleared();
     }
-#endif
-
+#else
     clearLockout(true);
     if (mIsLockoutTimerStarted) mIsLockoutTimerAborted = true;
+#endif
 
     return ndk::ScopedAStatus::ok();
 }
@@ -388,6 +410,21 @@ void Session::notify(const fingerprint_msg_t* msg) {
     // const uint64_t devId = reinterpret_cast<uint64_t>(mDevice);
     switch (msg->type) {
         case FINGERPRINT_ERROR: {
+#ifdef IMPL_V2
+            if (msg->data.lockout.error == FINGERPRINT_ERROR_LOCKOUT) {
+                const auto durationMillis = msg->data.lockout.duration_millis;
+                if (durationMillis == 0) {
+                    mCb->onLockoutCleared();
+                } else {
+                    mCb->onLockoutTimed(durationMillis);
+                }
+                break;
+            }
+            if (msg->data.lockout.error == FINGERPRINT_ERROR_LOCKOUT_PERMANENT) {
+                mCb->onLockoutPermanent();
+                break;
+            }
+#endif
             int32_t vendorCode = 0;
             Error result = VendorErrorFilter(msg->data.error, &vendorCode);
             ALOGD("onError(%hhd, %d)", result, vendorCode);
@@ -458,14 +495,18 @@ void Session::notify(const fingerprint_msg_t* msg) {
                     mUdfpsHandler->onAuthenticationSucceeded();
                 }
                 mCb->onAuthenticationSucceeded(msg->data.authenticated.finger.fid, authToken);
+#ifndef IMPL_V2
                 mLockoutTracker.reset(true);
+#endif
             } else {
                 if (mUdfpsHandler) {
                     mUdfpsHandler->onAuthenticationFailed();
                 }
                 mCb->onAuthenticationFailed();
+#ifndef IMPL_V2
                 mLockoutTracker.addFailedAttempt();
                 checkSensorLockout();
+#endif
             }
         } break;
         case FINGERPRINT_TEMPLATE_ENUMERATING: {
@@ -508,7 +549,7 @@ void Session::notify(const fingerprint_msg_t* msg) {
             mCb->onAuthenticatorIdInvalidated(msg->data.authenticator.id);
         } break;
         case FINGERPRINT_RESET_LOCKOUT: {
-            // resetLockout() already cleared the lockout and notified the framework
+            // resetLockout() reports the result of the synchronous Goodix call.
             ALOGD("onLockoutReset");
         } break;
 #endif

@@ -50,7 +50,8 @@ typedef enum fingerprint_error {
     FINGERPRINT_ERROR_UNABLE_TO_REMOVE = 6, /* fingerprint with given id can't be removed */
     FINGERPRINT_ERROR_LOCKOUT =
             7, /* the fingerprint hardware is in lockout due to too many attempts */
-    FINGERPRINT_ERROR_VENDOR_BASE = 1000 /* vendor-specific error messages start here */
+    FINGERPRINT_ERROR_VENDOR_BASE = 1000, /* vendor-specific error messages start here */
+    FINGERPRINT_ERROR_LOCKOUT_PERMANENT = 1008,
 } fingerprint_error_t;
 
 /*
@@ -110,10 +111,16 @@ typedef struct fingerprint_challenge {
     uint64_t value;
 } fingerprint_challenge_t;
 
+typedef struct fingerprint_lockout {
+    fingerprint_error_t error;
+    uint64_t duration_millis; /* Zero signals the end of a timed lockout. */
+} fingerprint_lockout_t;
+
 typedef struct fingerprint_msg {
     fingerprint_msg_type_t type;
     union {
         fingerprint_error_t error;
+        fingerprint_lockout_t lockout;
         fingerprint_enroll_t enroll;
         fingerprint_enumerated_t enumerated;
         fingerprint_removed_t removed;
@@ -301,10 +308,8 @@ typedef struct fingerprint_device {
 
     /*
      * Clears the lockout counter after verifying the provided HAT (Hardware Auth Token).
-     * If the HAT is invalid or expired, trigger an error via ISessionCallback#onError.
-     * Lockout can also clear automatically after a timeout.
-     * Notify with FINGERPRINT_RESET_LOCKOUT(11) and call ISessionCallback#onLockoutCleared when
-     * done.
+     * Goodix returns zero on success and a nonzero error otherwise. Timed lockout can
+     * also clear automatically via FINGERPRINT_ERROR_LOCKOUT with zero duration.
      */
     int (*reset_lockout)(struct fingerprint_device* dev, const hw_auth_token_t* hat);
 
