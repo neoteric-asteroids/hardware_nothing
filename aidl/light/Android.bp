@@ -5,6 +5,10 @@
 
 rust_binary {
     name: "android.hardware.lights-service.glyph",
+    overrides: [
+        "android.hardware.lights-service.qti",
+        "vendor.qti.hardware.lights.service",
+    ],
     relative_install_path: "hw",
     init_rc: ["lights-glyph.rc"],
     vintf_fragments: ["lights-glyph.xml"],
