@@ -6,8 +6,4 @@
 package com.nothing.utils;
 
 public class Utils {
-
-    public static boolean isSupportNdot(String language) {
-        return false;
-    }
 }

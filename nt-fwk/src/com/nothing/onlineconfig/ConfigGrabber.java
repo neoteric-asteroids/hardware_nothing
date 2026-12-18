@@ -15,6 +15,6 @@ public class ConfigGrabber {
     }
 
     public JSONArray grabConfig() {
-        return new JSONArray();
+        return null;
     }
 }
