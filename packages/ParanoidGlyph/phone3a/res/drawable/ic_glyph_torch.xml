@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) Neoteric OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M5.836,9.938A6.5,6.5 0 0,1 8.604,6.458A1,1 0 0,1 9.649,8.163A4.5,4.5 0 0,0 7.733,10.572A1,1 0 0,1 5.836,9.938Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M18.343,10.582A6.5,6.5 0 0,1 17.518,15.435A1,1 0 0,1 15.82,14.378A4.5,4.5 0 0,0 16.392,11.018A1,1 0 0,1 18.343,10.582Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M7.501,16.691A6.5,6.5 0 0,1 6.229,14.991A1,1 0 0,1 8.005,14.071A4.5,4.5 0 0,0 8.885,15.248A1,1 0 0,1 7.501,16.691Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M20.315,17.898L20.921,18.248A0.95,0.95 0 0,0 21.871,16.602L21.265,16.252A0.95,0.95 0 0,0 20.315,17.898Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M11.05,22.15L11.05,22.85A0.95,0.95 0 0,0 12.95,22.85L12.95,22.15A0.95,0.95 0 0,0 11.05,22.15Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M2.735,16.252L2.129,16.602A0.95,0.95 0 0,0 3.079,18.248L3.685,17.898A0.95,0.95 0 0,0 2.735,16.252Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M3.685,6.102L3.079,5.752A0.95,0.95 0 0,0 2.129,7.398L2.735,7.748A0.95,0.95 0 0,0 3.685,6.102Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12.95,1.85L12.95,1.15A0.95,0.95 0 0,0 11.05,1.15L11.05,1.85A0.95,0.95 0 0,0 12.95,1.85Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M21.265,7.748L21.871,7.398A0.95,0.95 0 0,0 20.921,5.752L20.315,6.102A0.95,0.95 0 0,0 21.265,7.748Z" />
+</vector>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) Neoteric OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?android:attr/colorControlNormal"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M2.256,8.74A10.275,10.275 0 0,1 6.631,3.239A1.125,1.125 0 0,1 7.807,5.158A8.025,8.025 0 0,0 4.39,9.454A1.125,1.125 0 0,1 2.256,8.74Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M22.028,9.759A10.275,10.275 0 0,1 20.723,17.43A1.125,1.125 0 0,1 18.813,16.241A8.025,8.025 0 0,0 19.832,10.249A1.125,1.125 0 0,1 22.028,9.759Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M4.888,19.416A10.275,10.275 0 0,1 2.878,16.729A1.125,1.125 0 0,1 4.875,15.693A8.025,8.025 0 0,0 6.446,17.792A1.125,1.125 0 0,1 4.888,19.416Z" />
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:scaleX="1.35"
+        android:scaleY="1.35">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M9,7.8A0.65,0.65 0 1,1 9,9.1A0.65,0.65 0 1,1 9,7.8Z" />
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M8.75,11A1,1 0 1,1 8.75,13A1,1 0 1,1 8.75,11Z" />
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M11.35,11.5A1.1,1.1 0 0,1 13.55,11.5V12.5A1.1,1.1 0 0,1 11.35,12.5Z" />
+    </group>
+</vector>
