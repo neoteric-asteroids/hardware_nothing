@@ -6,10 +6,10 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- Name of this application. [CHAR LIMIT=32] -->
-    <string name="app_label" translatable="false">Glyph Interface</string>
+    <string name="app_label" translatable="false">Glyph interface</string>
 
     <!-- Settings screen title, and the Settings homepage entry. [CHAR LIMIT=32] -->
-    <string name="settings_title">Glyph Interface</string>
+    <string name="settings_title">Glyph interface</string>
     <!-- Settings homepage entry summary. [CHAR LIMIT=NONE] -->
     <string name="settings_summary">Options for Glyph lights</string>
     <!-- Main switch: whether the strips are used at all. [CHAR LIMIT=48] -->
